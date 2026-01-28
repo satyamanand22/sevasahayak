@@ -110,3 +110,13 @@
     transform: translate(0, 0) scale(1);
   }
 }
+
+[data-theme="light"] {
+  --color-bg: #f8f9fa;
+  --color-bg-secondary: #ffffff;
+  --color-text: #1a1a1a;
+  --color-text-secondary: #4a4a4a;
+  --glass-bg: rgba(0, 0, 0, 0.03);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --color-primary-glow: rgba(15, 82, 186, 0.2);
+}
