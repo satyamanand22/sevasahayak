@@ -21,8 +21,15 @@ const GovtSchemes = () => {
         e.preventDefault();
 
         // Validate form
+        const age = parseInt(formData.age);
         if (!formData.age || !formData.gender || !formData.income || !formData.occupation) {
             alert('Please fill all fields');
+            return;
+        }
+
+        // Custom validation for Farmer
+        if (formData.occupation === 'farmer' && (age < 18 || age > 60)) {
+            alert('Farmers must be between 18 and 60 years of age to access these schemes.');
             return;
         }
 
@@ -46,11 +53,37 @@ const GovtSchemes = () => {
                     {/* Form */}
                     <form onSubmit={handleSubmit} className="schemes-form">
                         <div className="form-grid">
+                            {/* Occupation Select - Now First */}
+                            <div className="form-group">
+                                <label htmlFor="occupation" className="form-label">
+                                    <span className="label-icon">💼</span>
+                                    Occupation
+                                </label>
+                                <select
+                                    id="occupation"
+                                    name="occupation"
+                                    value={formData.occupation}
+                                    onChange={handleChange}
+                                    className="form-select"
+                                    required
+                                >
+                                    <option value="">Select occupation</option>
+                                    <option value="student">Student</option>
+                                    <option value="farmer">Farmer</option>
+                                    <option value="business">Business Owner</option>
+                                    <option value="employee">Salaried Employee</option>
+                                    <option value="self-employed">Self Employed</option>
+                                    <option value="unemployed">Unemployed</option>
+                                    <option value="retired">Retired</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
                             {/* Age Input */}
                             <div className="form-group">
                                 <label htmlFor="age" className="form-label">
                                     <span className="label-icon">🎂</span>
-                                    Your Age
+                                    Your Age {formData.occupation === 'farmer' && '(18-60 for Farmers)'}
                                 </label>
                                 <input
                                     type="number"
@@ -59,9 +92,10 @@ const GovtSchemes = () => {
                                     value={formData.age}
                                     onChange={handleChange}
                                     placeholder="Enter your age"
-                                    min="0"
-                                    max="120"
+                                    min={formData.occupation === 'farmer' ? "18" : "0"}
+                                    max={formData.occupation === 'farmer' ? "60" : "120"}
                                     className="form-input"
+                                    required
                                 />
                             </div>
 
@@ -77,6 +111,7 @@ const GovtSchemes = () => {
                                     value={formData.gender}
                                     onChange={handleChange}
                                     className="form-select"
+                                    required
                                 >
                                     <option value="">Select gender</option>
                                     <option value="male">Male</option>
@@ -100,32 +135,8 @@ const GovtSchemes = () => {
                                     placeholder="Enter annual income"
                                     min="0"
                                     className="form-input"
+                                    required
                                 />
-                            </div>
-
-                            {/* Occupation Select */}
-                            <div className="form-group">
-                                <label htmlFor="occupation" className="form-label">
-                                    <span className="label-icon">💼</span>
-                                    Occupation
-                                </label>
-                                <select
-                                    id="occupation"
-                                    name="occupation"
-                                    value={formData.occupation}
-                                    onChange={handleChange}
-                                    className="form-select"
-                                >
-                                    <option value="">Select occupation</option>
-                                    <option value="student">Student</option>
-                                    <option value="farmer">Farmer</option>
-                                    <option value="business">Business Owner</option>
-                                    <option value="employee">Salaried Employee</option>
-                                    <option value="self-employed">Self Employed</option>
-                                    <option value="unemployed">Unemployed</option>
-                                    <option value="retired">Retired</option>
-                                    <option value="other">Other</option>
-                                </select>
                             </div>
                         </div>
 
