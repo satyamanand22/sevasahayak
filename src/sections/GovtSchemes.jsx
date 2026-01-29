@@ -20,17 +20,20 @@ const GovtSchemes = () => {
     const handleSubmit = (e) => {
         e.preventDefault();
 
-        // Validate form
-        const age = parseInt(formData.age);
+        // Validate form presence
         if (!formData.age || !formData.gender || !formData.income || !formData.occupation) {
-            alert('Please fill all fields');
+            alert('Please fill all required fields');
             return;
         }
 
-        // Custom validation for Farmer
-        if (formData.occupation === 'farmer' && (age < 18 || age > 60)) {
-            alert('Farmers must be between 18 and 60 years of age to access these schemes.');
-            return;
+        const age = parseInt(formData.age);
+
+        // Custom validation for Farmer (18-60 age limit)
+        if (formData.occupation === 'farmer') {
+            if (isNaN(age) || age < 18 || age > 60) {
+                alert('Government schemes for farmers are specifically available for the age group of 18 to 60 years. Please ensure the age entered is correct.');
+                return;
+            }
         }
 
         // Navigate to results page with form data
@@ -83,7 +86,7 @@ const GovtSchemes = () => {
                             <div className="form-group">
                                 <label htmlFor="age" className="form-label">
                                     <span className="label-icon">🎂</span>
-                                    Your Age {formData.occupation === 'farmer' && '(18-60 for Farmers)'}
+                                    Your Age {formData.occupation === 'farmer' ? '(18-60 years required)' : ''}
                                 </label>
                                 <input
                                     type="number"
@@ -92,8 +95,6 @@ const GovtSchemes = () => {
                                     value={formData.age}
                                     onChange={handleChange}
                                     placeholder="Enter your age"
-                                    min={formData.occupation === 'farmer' ? "18" : "0"}
-                                    max={formData.occupation === 'farmer' ? "60" : "120"}
                                     className="form-input"
                                     required
                                 />
