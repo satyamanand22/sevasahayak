@@ -8,8 +8,10 @@ const FixNow = () => {
         problemType: '',
         location: '',
         preferredTime: 'Now',
-        urgency: 'Medium'
+        urgency: 'Medium',
+        photo: null
     });
+    const [photoPreview, setPhotoPreview] = useState(null);
     const [technician, setTechnician] = useState(null);
     const [rating, setRating] = useState(0);
 
@@ -30,6 +32,21 @@ const FixNow = () => {
     const handleCategorySelect = (category) => {
         setSelectedCategory(category);
         setStep('FORM');
+    };
+
+    const handlePhotoUpload = (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            setFormData({
+                ...formData,
+                photo: file
+            });
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                setPhotoPreview(reader.result);
+            };
+            reader.readAsDataURL(file);
+        }
     };
 
     const handleFormSubmit = (e) => {
@@ -121,6 +138,33 @@ const FixNow = () => {
                                 {level}
                             </button>
                         ))}
+                    </div>
+                </div>
+
+                <div className="form-group">
+                    <label>Upload Photo (Optional)</label>
+                    <div className="photo-upload-container">
+                        <input
+                            type="file"
+                            id="fixnow-photo"
+                            onChange={handlePhotoUpload}
+                            accept="image/*"
+                            className="photo-input"
+                            style={{ display: 'none' }}
+                        />
+                        <label htmlFor="fixnow-photo" className="photo-upload-label" style={{ cursor: 'pointer' }}>
+                            {photoPreview ? (
+                                <div className="photo-preview">
+                                    <img src={photoPreview} alt="Preview" style={{ maxWidth: '100%', borderRadius: '8px' }} />
+                                    <span className="change-photo-text" style={{ display: 'block', marginTop: '5px', fontSize: '0.8rem', opacity: 0.8 }}>Click to change</span>
+                                </div>
+                            ) : (
+                                <div className="upload-placeholder" style={{ border: '2px dashed var(--glass-border)', padding: '20px', borderRadius: '10px', textAlign: 'center' }}>
+                                    <span style={{ fontSize: '1.5rem', display: 'block' }}>📸</span>
+                                    <span>Click to upload photo</span>
+                                </div>
+                            )}
+                        </label>
                     </div>
                 </div>
                 <button type="submit" className="btn btn-primary w-full mt-lg">Find {selectedCategory.name}</button>
