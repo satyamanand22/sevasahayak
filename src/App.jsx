@@ -15,6 +15,7 @@ import SewaRide from './sections/SewaRide';
 import FixNow from './sections/FixNow';
 
 import Footer from './components/Footer';
+import VoiceAssistant from './components/VoiceAssistant';
 import './styles/global.css';
 
 function App() {
@@ -37,6 +38,7 @@ function App() {
 
       </Routes>
       <Footer />
+      <VoiceAssistant />
     </Router>
   );
 }
